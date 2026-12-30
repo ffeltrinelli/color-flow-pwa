@@ -89,6 +89,8 @@ After the phase 1 PR is merged, create `migration/phase-2` from the updated `mai
 
 Begin physical-device validation when the owner connects the phones. Use the physical iPhone SE as the compact target and an Android phone with Chrome.
 
+Connect both phones over USB for offline testing. Keep airplane mode on and Wi-Fi off during each offline run. Drive Android through Android Debug Bridge (`adb`) over USB. On iPhone, the owner turns on airplane mode, verifies Wi-Fi is off, fully closes Color Flow, and opens it from the Home Screen. Use Safari Web Inspector over USB after the app opens. [Android USB debugging](https://developer.android.com/tools/adb#Enabling) · [Apple wired inspection](https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios)
+
 | Milestone | Exit condition |
 | --- | --- |
 | 3. Release candidate | Verify install and offline play on the physical iPhone SE and Android phone, including app updates and save restoration after relaunch. Pass the seven-day offline check on the physical iPhone SE before release. Review screenshots and pour recordings from both devices. Document the install steps and any device coverage gaps. |
