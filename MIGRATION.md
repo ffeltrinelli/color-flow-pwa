@@ -45,9 +45,11 @@ Port the engine and hint solver to TypeScript. Use Swift as a reference during t
 
 ## Delivery milestones
 
-Follow [AGENTS.md](AGENTS.md) for contributor setup and commit and push each completed migration step.
+Follow [AGENTS.md](AGENTS.md) for contributor setup. Use one branch and one pull request (PR) into `main` for each phase. Commit and push each completed step to its phase branch, and use that phase’s PR for review.
 
 ### Phase 1. Simulator and emulator validation
+
+After the planning PR is merged, create `migration/phase-1` from `main`. Merge the phase 1 PR into `main` once the simulator and emulator checks pass.
 
 Use only the iOS Simulator and Android Emulator for mobile validation in this phase. Use an iPhone SE simulator at the 375 × 667 reference size and an Android emulator with Chrome. Record the runtime versions and any checks the virtual environments cannot exercise so they can be picked up in phase 2.
 
@@ -57,6 +59,8 @@ Use only the iOS Simulator and Android Emulator for mobile validation in this ph
 | 2. Campaign and gameplay parity | Bundle the full campaign. Replay all 50 winning paths and 30 losing alternatives. Cover native rule edge cases, the quote reveal, progress and statistics, and the level 50 → 1 transition. Complete the simulator and emulator checks below. |
 
 ### Phase 2. Physical-device validation and release
+
+After the phase 1 PR is merged, create `migration/phase-2` from the updated `main`. Merge the phase 2 PR into `main` once physical-device acceptance passes and before deprecating the native app.
 
 Begin physical-device validation when the owner connects the phones. Use the physical iPhone SE as the compact target and an Android phone with Chrome.
 

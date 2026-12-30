@@ -6,8 +6,3 @@ before starting.
 
 - [Clean Code](https://github.com/ciembor/agent-rules-books/tree/main/clean-code)
 - [Refactoring](https://github.com/ciembor/agent-rules-books/tree/main/refactoring)
-
-## Migration workflow
-
-Commit each completed migration step on a working branch and push that branch
-to `origin` before starting the next step.
