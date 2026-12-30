@@ -43,6 +43,31 @@ Port the engine and hint solver to TypeScript. Use Swift as a reference during t
 - Stage a complete version before activating it. Keep the current release usable if an update download fails, and switch versions on a safe relaunch with the save committed. Keep asset cache versions separate from save schema versions. Verify that updates can read existing PWA saves. [Service worker cache lifecycle](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/Service_workers)
 - Request persistent storage where available. Installed iPhone web apps are exempt from WebKit's seven-day tracking-prevention cap, and that exemption is separate from native provisioning. Clearing site data or storage eviction can still remove the offline copy or progress. Reconnect to download the game files again. [WebKit storage policy](https://webkit.org/blog/14403/updates-to-storage-policy/) · [WebKit tracking prevention](https://webkit.org/tracking-prevention/)
 
+## Automated test migration
+
+Port behavioral checks from the pinned Swift core and native user interface (UI) suites. Write the new tests alongside the feature they cover during phase 1. Keep the fixtures and expected results in `color-flow-pwa` so contributors and continuous integration (CI) can run the suite with Node.js. [Swift core tests](https://github.com/ffeltrinelli/color-flow-ios/tree/37e826f1eb274a32ec60fe9b71b0a60e3e0634ba/Tests/ColorFlowCoreTests) · [Native UI tests](https://github.com/ffeltrinelli/color-flow-ios/blob/37e826f1eb274a32ec60fe9b71b0a60e3e0634ba/UITests/ColorFlowUITests.swift)
+
+| Native coverage | PWA automation |
+| --- | --- |
+| Puzzle, targeting, and circular geometry tests | Use Vitest to cover legal moves, same-color recharge, blocked buckets, paint conservation, partial fills, and targeting after simultaneous falls. Check circular wraparound, alignment, gap pours, and the relationship between visual fill area and logical capacity. Use small rule fixtures independent of the published campaign. |
+| Hint, statistics, and aphorism tests | Use Vitest to verify known-path matching from the exact board state, search from off-path states, cancellation, and the difference between a dead end and a cutoff. Control time and quote selection in tests. Check attempt counting, winning time after interruption, and that restoring a save preserves the selected quote. |
+| Native save and restoration tests | Use versioned PWA fixtures for valid, corrupt, and unsupported saves. Check exact restoration of circular alignment, partial fills, outcomes, and statistics. Test write failures and retry so a move or outcome is counted once. Exercise actual IndexedDB writes and reloads in the browser suite. |
+| `LevelCheck` | Replay all 50 winning paths and 30 losing alternatives in a dedicated TypeScript campaign audit. Validate the catalog, check move legality and board invariants after each transition, and verify the expected final outcome. Save a small set of native move traces during the port and compare the web engine's ordered events and settled states against them. Include square cascades, circular wraparound, and a partially filled tray falling. Keep the generator seed and metadata for provenance. |
+| Native UI flow tests | Use Playwright with Chromium and WebKit at mobile viewport sizes. Cover the splash, queue and bucket controls, blocked paint quantities, read-only board, hint loading and cancellation, retry and statistics confirmations, and accessible names and focus. Replay representative wins and a loss through the controls. Cover levels 1 → 2, 2 → 3, and 50 → 1, plus the quote reveal and save restoration. |
+| Native animation, interruption, and media checks | In Playwright, check that a normal pour locks input and presents events in sequence, reduced-motion mode reaches the same settled state, and closing and reopening mid-pour restores that state without replaying the animation. Use screenshots and recordings during the device checks to inspect alignment, paint readability, and motion. |
+
+Use deterministic checkpoints to reach late-campaign and interruption states. Seed browser tests through the same save format the app reads, and give each test isolated storage. Use the same browser profile when testing restoration. Drive the game through accessible controls and wait for observable states such as an enabled bucket, the hint result, or the end of a pour. [Vitest guide](https://vitest.dev/guide/) · [Playwright browser projects](https://playwright.dev/docs/browsers)
+
+### New PWA regression tests
+
+Run offline and update tests against the production build with the real service worker. Wait for the worker to control the page and for offline setup to complete. Disable networking and open a fresh page in the same profile. Check that the saved board resumes and that a hint from a state outside the bundled solution path runs offline. Simulate an interrupted first download and an incomplete update by making a required file unavailable on the test server. Confirm that **Retry** completes first-time setup, that an incomplete update leaves the previous version usable offline, and that a complete update preserves the save. Run the full service-worker suite in Chromium. Exercise the same observable flows in WebKit where the runner supports them and record any gaps for the simulator checklist. [Playwright offline emulation](https://playwright.dev/docs/emulation#offline) · [Playwright service workers](https://playwright.dev/docs/service-workers)
+
+### Continuous integration and device checks
+
+Use the first playable slice to establish the engine and browser suites, then add all campaign fixtures and regression cases as the relevant features land. Add `npm run typecheck`, `npm run test:unit`, `npm run test:campaign`, `npm run build`, and `npm run test:e2e`. Run them on every pull request in GitHub Actions before phase 1 merges. Use the checked-in dependency lockfile and Playwright's matching browser versions. Keep local and CI test selection aligned and retain the Playwright report and failure traces for diagnosis. [Playwright CI guide](https://playwright.dev/docs/ci)
+
+Use the simulator and emulator in phase 1 for the platform installation flows and compact-screen review. Use physical phones in phase 2 for Home Screen behavior, touch, VoiceOver and TalkBack, real-device timing, and the required seven-day offline check. The browser suite tests the web build on every change and the device checklist provides platform acceptance.
+
 ## Delivery milestones
 
 Follow [AGENTS.md](AGENTS.md) for contributor setup. Use one branch and one pull request (PR) into `main` for each phase. Commit and push each completed step to its phase branch, and use that phase’s PR for review.
@@ -56,7 +81,7 @@ Use only the iOS Simulator and Android Emulator for mobile validation in this ph
 | Milestone | Exit condition |
 | --- | --- |
 | 1. Installed vertical slice | Ship one authored circular level and one square level to an HTTPS test deployment. On both virtual devices, check Home Screen launch where supported, request an offline hint, and recover the same settled state after closing mid-pour with networking disabled. |
-| 2. Campaign and gameplay parity | Bundle the full campaign. Replay all 50 winning paths and 30 losing alternatives. Cover native rule edge cases, the quote reveal, progress and statistics, and the level 50 → 1 transition. Complete the simulator and emulator checks below. |
+| 2. Campaign and gameplay parity | Bundle the full campaign. Replay all 50 winning paths and 30 losing alternatives. Cover native rule edge cases, the quote reveal, progress and statistics, and the level 50 → 1 transition. Pass the automated suites in CI and complete the simulator and emulator checks below. |
 
 ### Phase 2. Physical-device validation and release
 
@@ -71,13 +96,12 @@ Begin physical-device validation when the owner connects the phones. Use the phy
 
 ## Release acceptance
 
-The PWA checks below are pending. Record the build, target model, operating system or virtual runtime, browser version, and result. For the iOS 17 baseline, record the exact tested version and test environment. Automated WebKit and Chromium tests complement these checks.
+The PWA device checks below are pending. Record the build, target model, operating system or virtual runtime, browser version, and result. For the iOS 17 baseline, record the exact tested version and test environment.
 
 ### Phase 1. iOS Simulator and Android Emulator
 
-- [ ] Replay every published path. Check legal actions, ordered pour events, final outcomes, and invariants. Compare intermediate native and web states on representative pours, including circular wraparound, partially filled falls, and restart or restore with a nonzero aligned lane.
 - [ ] Exercise Home Screen installation and standalone launch where the runtime supports them. After **Ready offline**, disable networking and cold-launch. Check both boards, a level outside the first pair, a hint that invokes search, the quote, and the statistics screen. Where the virtual runtime cannot exercise an installed-app behavior, check the equivalent browser flow and record the physical-device check for phase 2.
-- [ ] Close mid-pour and after a winning pour. Reopen offline and verify the end-of-move state, quote, level, outcome, and statistics. Exercise a failed save and retry, and confirm the move counts once.
+- [ ] Close mid-pour and after a winning pour. Reopen offline and verify the end-of-move state, quote, level, outcome, and statistics.
 - [ ] Interrupt first-time caching and verify that **Retry** on the splash screen completes setup and briefly shows **Ready offline** before the board opens. Interrupt an update and confirm the previous release still launches offline. Complete an update and verify that the existing save resumes and the newly cached version also cold-launches offline.
 - [ ] Inspect both boards on the compact iPhone SE simulator and Android emulator. Verify thin fills, circular entry alignment, three visible tins per queue, focus, accessible labels, and reduced motion where supported. Capture screenshots and representative pours for comparison in phase 2.
 
