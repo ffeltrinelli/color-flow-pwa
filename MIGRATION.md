@@ -67,7 +67,7 @@ Begin physical-device validation when the owner connects the phones. Use the phy
 | Milestone | Exit condition |
 | --- | --- |
 | 3. Release candidate | Verify install and offline play on the physical iPhone SE and Android phone, including app updates and save restoration after relaunch. Pass the seven-day offline check on the physical iPhone SE before release. Review screenshots and pour recordings from both devices. Document the install steps and any device coverage gaps. |
-| 4. Native deprecation | After release acceptance, publish the stable PWA install link and note the native-save transition in both repositories. Mark `color-flow-ios` deprecated and retain its history and reference revision. Make `color-flow-pwa` the sole active implementation. |
+| 4. Native deprecation | After release acceptance, publish the stable PWA install link. Explain in both READMEs that the PWA starts a fresh campaign and that existing progress and statistics stay in the original iOS app. Mark `color-flow-ios` deprecated and retain its history and reference revision. Make `color-flow-pwa` the sole active implementation. |
 
 ## Release acceptance
 
