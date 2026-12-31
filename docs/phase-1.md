@@ -10,7 +10,7 @@ Playwright runs the production service worker on mobile Chromium and WebKit. It 
 
 ## Virtual devices
 
-Visual and gameplay checks used the Phase 1 HTTPS preview. The iPhone offline test used the same production build at a simulator-local origin.
+The final device runs used production asset release `deb24d6855c95cb9f3e1`. The iPhone offline test served that build from a loopback origin so the test could stop the server without affecting the Mac's network.
 
 | Target | Observed on the preview | Remaining platform checks |
 | --- | --- | --- |
