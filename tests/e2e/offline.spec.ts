@@ -34,11 +34,19 @@ for (const levelID of [1, 2]) {
     const engine = new Engine(levels[levelID - 1])
     const expected = engine.apply(move, save.state).state
     await disconnect(context, request, route, browserName)
+    await page.evaluate(() => {
+      const requestFrame = window.requestAnimationFrame.bind(window)
+      // Hold the first rendered fill so the test closes the page during the pour.
+      window.requestAnimationFrame = callback =>
+        document.querySelector('#board[data-step="fill"]') ? 0 : requestFrame(callback)
+    })
     await play(page, move)
-    await expect(board(page)).toHaveAttribute('aria-busy', 'true')
-    await expect(menu(page)).toBeDisabled()
-    await expect(page.locator('#board')).toHaveAttribute('data-step', 'fill')
-    await expect(page.locator('[data-stream]')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => ({
+      phase: document.querySelector<HTMLElement>('#board')?.dataset.step,
+      busy: document.querySelector('.board-svg')?.getAttribute('aria-busy'),
+      inputLocked: document.querySelector<HTMLButtonElement>('#header-actions button:last-child')?.disabled,
+      stream: !!document.querySelector('[data-stream]')?.getBoundingClientRect().height,
+    }))).toEqual({ phase: 'fill', busy: 'true', inputLocked: true, stream: true })
     expect((await stored(page)).state).toEqual(expected)
     await page.close()
     const reopened = await context.newPage()
