@@ -28,7 +28,7 @@ createServer(async (request, response) => {
   }
   const settings = controls.get(run) ?? { version: '1' }
   if (settings.offline) {
-    request.socket.destroy()
+    response.writeHead(503, { 'Cache-Control': 'no-store' }).end('Origin unavailable')
     return
   }
   const name = parts.join('/') || 'index.html'

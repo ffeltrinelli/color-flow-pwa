@@ -6,7 +6,7 @@
 
 The audit replays 50 authored wins and 30 losses, checks settled-state invariants after every move, and compares three ordered event traces with the Swift reference at `37e826f`. The traces cover square cascades, circular wraparound, and a partially filled tray falling before a gap pour. The campaign files retain the generator seed and metadata.
 
-Playwright runs the production service worker on mobile Chromium and WebKit. It covers an interrupted first install, an incomplete update, save-preserving activation, offline hint search from an off-path state, and offline recovery when closed mid-pour on either board. Chromium uses the browser offline switch. The WebKit runner simulates a dropped connection at the test server because its offline switch can reject the navigation before the service worker receives it.
+Playwright runs the production service worker on mobile Chromium and WebKit. It covers an interrupted first install, an incomplete update, save-preserving activation, offline hint search from an off-path state, and offline recovery when closed mid-pour on either board. Chromium uses the browser offline switch. The WebKit runner makes the test origin unavailable because its offline switch can reject the navigation before the service worker receives it.
 
 ## Virtual devices
 

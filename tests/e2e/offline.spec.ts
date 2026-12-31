@@ -91,8 +91,9 @@ test('stages complete updates while an incomplete release leaves the last versio
   expect((await stored(old)).state).toEqual(save.state)
   if (browserName !== 'webkit') await context.setOffline(false)
   await request.post(`${route}control?v=3`)
-  await expect.poll(() => old.evaluate(async () => {
-    const registration = (await navigator.serviceWorker.getRegistration())!
+  await expect.poll(() => page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration()
+    if (!registration) return false
     if (registration.waiting) return true
     // Startup can still have an update request in flight from the disconnected launch.
     await registration.update().catch(() => undefined)
