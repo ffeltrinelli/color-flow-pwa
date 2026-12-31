@@ -91,12 +91,13 @@ test('stages complete updates while an incomplete release leaves the last versio
   expect((await stored(old)).state).toEqual(save.state)
   if (browserName !== 'webkit') await context.setOffline(false)
   await request.post(`${route}control?v=3`)
-  await old.evaluate(async () => {
+  await expect.poll(() => old.evaluate(async () => {
     const registration = (await navigator.serviceWorker.getRegistration())!
-    await registration.update()
-  })
-  await expect.poll(() => old.evaluate(async () =>
-    (await navigator.serviceWorker.getRegistration())?.waiting?.state)).toBe('installed')
+    if (registration.waiting) return true
+    // Startup can still have an update request in flight from the disconnected launch.
+    await registration.update().catch(() => undefined)
+    return Boolean(registration.waiting)
+  })).toBe(true)
   await expect(old.locator('html')).toHaveAttribute('data-release', '1')
   await page.close()
   await old.close()
