@@ -98,7 +98,7 @@ Connect both phones over USB for offline testing. Keep airplane mode on and Wi-F
 
 ## Release acceptance
 
-The PWA device checks below are pending. Record the build, target model, operating system or virtual runtime, browser version, and result. For the iOS 17 baseline, record the exact tested version and test environment.
+Record the build, target model, operating system or virtual runtime, browser version, and result. See the [Phase 1 verification record](docs/phase-1.md) for virtual-device results and platform gaps. For the iOS 17 baseline, record the exact tested version and test environment.
 
 ### Phase 1. iOS Simulator and Android Emulator
 

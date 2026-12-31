@@ -1,0 +1,39 @@
+name: Phase 1 HTTPS preview
+
+on:
+  push:
+    branches: [migration/phase-1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: phase-1-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/migration/phase-1'
+    runs-on: ubuntu-latest
+    environment:
+      name: phase-1-preview
+      url: ${{ steps.deployment.outputs.page_url }}phase-1/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir preview && mv dist preview/phase-1
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
+        id: deployment

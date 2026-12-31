@@ -1,0 +1,1041 @@
+[
+  {
+    "events" : [
+      [
+
+      ],
+      [
+        {
+          "boxID" : 1,
+          "entry" : {
+            "column" : 0,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 1,
+          "kind" : "remove"
+        },
+        {
+          "boxID" : 3,
+          "entry" : {
+            "column" : 2,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 3,
+          "kind" : "remove"
+        },
+        {
+          "boxID" : 6,
+          "entry" : {
+            "column" : 2,
+            "row" : 1
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 6,
+          "kind" : "remove"
+        }
+      ]
+    ],
+    "initial" : {
+      "alignedLane" : 0,
+      "boxes" : [
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        }
+      ],
+      "buckets" : [
+        null,
+        null,
+        null
+      ],
+      "queuePositions" : [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "level" : {
+      "boardKind" : "square",
+      "boxes" : [
+        {
+          "color" : "R",
+          "column" : 0,
+          "height" : 1,
+          "id" : 1,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 1,
+          "height" : 1,
+          "id" : 2,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 2,
+          "height" : 1,
+          "id" : 3,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 0,
+          "height" : 1,
+          "id" : 4,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 1,
+          "height" : 1,
+          "id" : 5,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 2,
+          "height" : 1,
+          "id" : 6,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 0,
+          "height" : 1,
+          "id" : 7,
+          "row" : 2,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 1,
+          "height" : 1,
+          "id" : 8,
+          "row" : 2,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 2,
+          "height" : 1,
+          "id" : 9,
+          "row" : 2,
+          "width" : 1
+        }
+      ],
+      "bucketSlots" : 3,
+      "difficulty" : "easy",
+      "height" : 3,
+      "id" : 1,
+      "paintQueues" : [
+        [
+          {
+            "color" : "R",
+            "paintUnits" : 5
+          }
+        ],
+        [
+          {
+            "color" : "B",
+            "paintUnits" : 4
+          }
+        ],
+        [
+
+        ],
+        [
+
+        ]
+      ],
+      "width" : 3
+    },
+    "moves" : [
+      {
+        "take" : {
+          "queue" : 0
+        }
+      },
+      {
+        "pour" : {
+          "slot" : 0
+        }
+      }
+    ],
+    "name" : "Square cascade",
+    "states" : [
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 5
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 2
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "events" : [
+      [
+
+      ],
+      [
+        {
+          "boxID" : 3,
+          "entry" : {
+            "column" : 2,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 3,
+          "kind" : "remove"
+        },
+        {
+          "boxID" : 6,
+          "entry" : {
+            "column" : 2,
+            "row" : 1
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 6,
+          "kind" : "remove"
+        },
+        {
+          "boxID" : 1,
+          "entry" : {
+            "column" : 0,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 1,
+          "kind" : "remove"
+        }
+      ]
+    ],
+    "initial" : {
+      "alignedLane" : 1,
+      "boxes" : [
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 2
+        }
+      ],
+      "buckets" : [
+        null,
+        null,
+        null
+      ],
+      "queuePositions" : [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "level" : {
+      "boardKind" : "circular",
+      "boxes" : [
+        {
+          "color" : "R",
+          "column" : 0,
+          "height" : 1,
+          "id" : 1,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 1,
+          "height" : 1,
+          "id" : 2,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 2,
+          "height" : 1,
+          "id" : 3,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 0,
+          "height" : 1,
+          "id" : 4,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 1,
+          "height" : 1,
+          "id" : 5,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 2,
+          "height" : 1,
+          "id" : 6,
+          "row" : 1,
+          "width" : 1
+        },
+        {
+          "color" : "R",
+          "column" : 0,
+          "height" : 1,
+          "id" : 7,
+          "row" : 2,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 1,
+          "height" : 1,
+          "id" : 8,
+          "row" : 2,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 2,
+          "height" : 1,
+          "id" : 9,
+          "row" : 2,
+          "width" : 1
+        }
+      ],
+      "bucketSlots" : 3,
+      "difficulty" : "easy",
+      "height" : 3,
+      "id" : 1,
+      "paintQueues" : [
+        [
+          {
+            "color" : "R",
+            "paintUnits" : 5
+          }
+        ],
+        [
+          {
+            "color" : "B",
+            "paintUnits" : 4
+          }
+        ],
+        [
+
+        ],
+        [
+
+        ]
+      ],
+      "width" : 3
+    },
+    "moves" : [
+      {
+        "take" : {
+          "queue" : 0
+        }
+      },
+      {
+        "pour" : {
+          "slot" : 0
+        }
+      }
+    ],
+    "name" : "Circular wraparound",
+    "states" : [
+      {
+        "alignedLane" : 1,
+        "boxes" : [
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 5
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 2
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 2
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "events" : [
+      [
+
+      ],
+      [
+        {
+          "boxID" : 1,
+          "entry" : {
+            "column" : 0,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        }
+      ],
+      [
+
+      ],
+      [
+        {
+          "boxID" : 2,
+          "entry" : {
+            "column" : 2,
+            "row" : 0
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 1
+        },
+        {
+          "boxID" : 2,
+          "kind" : "remove"
+        },
+        {
+          "boxID" : 3,
+          "entry" : {
+            "column" : 2,
+            "row" : 1
+          },
+          "fromUnits" : 0,
+          "kind" : "fill",
+          "toUnits" : 3
+        },
+        {
+          "boxID" : 3,
+          "kind" : "remove"
+        },
+        {
+          "falls" : [
+            {
+              "boxID" : 1,
+              "fromRow" : 0,
+              "toRow" : 1
+            }
+          ],
+          "kind" : "fall"
+        }
+      ],
+      [
+
+      ],
+      [
+        {
+          "boxID" : 1,
+          "entry" : {
+            "column" : 0,
+            "row" : 1
+          },
+          "fromUnits" : 1,
+          "kind" : "fill",
+          "toUnits" : 2
+        },
+        {
+          "boxID" : 1,
+          "kind" : "remove"
+        }
+      ]
+    ],
+    "initial" : {
+      "alignedLane" : 0,
+      "boxes" : [
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 0
+        },
+        {
+          "filledUnits" : 0,
+          "row" : 1
+        }
+      ],
+      "buckets" : [
+        null,
+        null,
+        null
+      ],
+      "queuePositions" : [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "level" : {
+      "boardKind" : "circular",
+      "boxes" : [
+        {
+          "color" : "R",
+          "column" : 0,
+          "height" : 1,
+          "id" : 1,
+          "row" : 0,
+          "width" : 2
+        },
+        {
+          "color" : "B",
+          "column" : 2,
+          "height" : 1,
+          "id" : 2,
+          "row" : 0,
+          "width" : 1
+        },
+        {
+          "color" : "B",
+          "column" : 0,
+          "height" : 1,
+          "id" : 3,
+          "row" : 1,
+          "width" : 3
+        }
+      ],
+      "bucketSlots" : 3,
+      "difficulty" : "easy",
+      "height" : 2,
+      "id" : 1,
+      "paintQueues" : [
+        [
+          {
+            "color" : "R",
+            "paintUnits" : 1
+          },
+          {
+            "color" : "R",
+            "paintUnits" : 1
+          }
+        ],
+        [
+          {
+            "color" : "B",
+            "paintUnits" : 4
+          }
+        ],
+        [
+
+        ],
+        [
+
+        ]
+      ],
+      "width" : 3
+    },
+    "moves" : [
+      {
+        "take" : {
+          "queue" : 0
+        }
+      },
+      {
+        "pour" : {
+          "slot" : 0
+        }
+      },
+      {
+        "take" : {
+          "queue" : 1
+        }
+      },
+      {
+        "pour" : {
+          "slot" : 0
+        }
+      },
+      {
+        "take" : {
+          "queue" : 0
+        }
+      },
+      {
+        "pour" : {
+          "slot" : 0
+        }
+      }
+    ],
+    "name" : "Partial tray settles before gap pour",
+    "states" : [
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 1
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          null,
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 0,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "B",
+            "paintUnits" : 4
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 2,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 3,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          null,
+          null,
+          null
+        ],
+        "queuePositions" : [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 2,
+        "boxes" : [
+          {
+            "filledUnits" : 1,
+            "row" : 1
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 3,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          {
+            "color" : "R",
+            "paintUnits" : 1
+          },
+          null,
+          null
+        ],
+        "queuePositions" : [
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "alignedLane" : 0,
+        "boxes" : [
+          {
+            "filledUnits" : 2,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 1,
+            "row" : 0
+          },
+          {
+            "filledUnits" : 3,
+            "row" : 1
+          }
+        ],
+        "buckets" : [
+          null,
+          null,
+          null
+        ],
+        "queuePositions" : [
+          2,
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]
