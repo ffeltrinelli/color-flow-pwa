@@ -10,17 +10,17 @@ Playwright runs the production service worker on mobile Chromium and WebKit. It 
 
 ## Virtual devices
 
-Visual and gameplay checks used the Phase 1 HTTPS preview through build `93338ab`.
+Visual and gameplay checks used the Phase 1 HTTPS preview. The iPhone offline test used the same production build at a simulator-local origin.
 
 | Target | Observed on the preview | Remaining platform checks |
 | --- | --- | --- |
-| iPhone SE simulator at 375 × 667, iOS 27.2 (24B8117), bundled Safari | Installed with **Open as Web App**, launched from the icon without browser controls, restored a loaded bucket on cold launch after a simulator reboot, and settled a circular pour with system Reduce Motion enabled. | The simulator’s Settings and Control Center did not expose working network toggles. Use the equivalent WebKit browser coverage for offline recovery and updates. Repeat the installed offline flows on the physical iPhone in Phase 2. |
+| iPhone SE simulator at 375 × 667, iOS 27.2 (24B8117), bundled Safari | Installed with **Open as Web App**, launched from its icon, and settled a pour with system Reduce Motion enabled. After stopping the local server and rebooting the simulator, the installed app restored the red bucket and found a winning hint from that board. | Repeat the standalone checks in airplane mode on a physical iPhone in Phase 2. Playwright covers interrupted setup and updates. |
 | Medium Phone emulator, Android 15 (API 35), Chrome 124.0.6367.219 | Chrome reported no installability errors. After a Chrome process restart with airplane mode on and Wi-Fi off, the saved red bucket returned and an off-path hint found a winning continuation. Won level 1 and opened the square board on level 2 while still offline. | Chrome launcher installation and an emulator-level mid-pour interruption remain open. The browser suite verifies both board kinds through mid-pour recovery, as well as update, quote and statistics behavior. |
 | iOS 17 baseline | The local simulator had iOS 27.2 runtimes. | Record the exact iOS 17 version tested during device acceptance. |
 
 ### Evidence
 
-- [iPhone SE standalone launch](evidence/ios-standalone.png) and [settled circular pour](evidence/ios-settled.png).
+- iPhone SE simulator: [standalone launch](evidence/ios-standalone.png), [settled circular pour](evidence/ios-settled.png), [cold launch with the server stopped](evidence/ios-offline-restore.png), and [off-path hint](evidence/ios-offline-hint.png).
 - [Android emulator square board](evidence/android-square.png) and [offline off-path hint](evidence/android-offline-hint.png).
 - WebKit at 375 × 667, with normal-motion pours on the [circular board](evidence/webkit-circular.webm) and [square board](evidence/webkit-square.webm).
 
