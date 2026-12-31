@@ -3,9 +3,9 @@ import { aphorisms, levels, solutions } from '../../src/catalog'
 import { Engine } from '../../src/engine'
 import type { Move, State } from '../../src/engine'
 import type { Level } from '../../src/level'
-import generation from './generation.json'
-import losing from './losing-branch.json'
-import traces from './native-traces.json'
+import generation from './generation.json' with { type: 'json' }
+import losing from './losing-branch.json' with { type: 'json' }
+import traces from './native-traces.json' with { type: 'json' }
 
 describe('native campaign audit', () => {
   it('preserves the catalog order and provenance', () => {

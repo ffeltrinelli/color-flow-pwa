@@ -131,6 +131,8 @@ export class GameView {
   }
 
   focusMenu() { this.menu.focus() }
+
+  focusHint() { this.hint.focus() }
 }
 
 function describeTin(tin: Tin): string {

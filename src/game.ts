@@ -178,11 +178,14 @@ export class Game {
   }
 
   private closeOverlay() {
+    const closed = this.overlay
     this.cancelHint?.()
     this.cancelHint = undefined
     this.overlay = null
     this.view.dialog.close()
     this.updateTimer()
+    if (closed === 'hints') this.view.focusHint()
+    else if (!this.busy) this.view.focusMenu()
   }
 
   private openMenu() {

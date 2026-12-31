@@ -1,6 +1,6 @@
-import rawLevels from './data/levels.json'
-import rawSolutions from './data/solutions.json'
-import aphorisms from './data/aphorisms.json'
+import rawLevels from './data/levels.json' with { type: 'json' }
+import rawSolutions from './data/solutions.json' with { type: 'json' }
+import aphorisms from './data/aphorisms.json' with { type: 'json' }
 import type { Level } from './level'
 import type { Move } from './engine'
 

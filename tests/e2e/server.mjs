@@ -22,11 +22,15 @@ createServer(async (request, response) => {
     return
   }
   if (request.method === 'POST' && parts[0] === 'control') {
-    controls.set(run, { version: url.searchParams.get('v') ?? '1', missing: url.searchParams.get('missing') })
+    controls.set(run, { version: url.searchParams.get('v') ?? '1', missing: url.searchParams.get('missing'), offline: url.searchParams.has('offline') })
     response.end('ok')
     return
   }
   const settings = controls.get(run) ?? { version: '1' }
+  if (settings.offline) {
+    request.socket.destroy()
+    return
+  }
   const name = parts.join('/') || 'index.html'
   if (name === settings.missing) {
     response.writeHead(503).end('Simulated download failure')

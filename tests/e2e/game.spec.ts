@@ -2,7 +2,7 @@ import { board, checkpoint, expect, finalMove, menu, play, ready, stored, test }
 import { Engine } from '../../src/engine'
 import { levels, solutions } from '../../src/catalog'
 import type { Move } from '../../src/engine'
-import losing from '../campaign/losing-branch.json'
+import losing from '../campaign/losing-branch.json' with { type: 'json' }
 
 test('splash, accessible controls, hints, retry and statistics confirmations', async ({ page, route }) => {
   await page.goto(route)
@@ -10,10 +10,11 @@ test('splash, accessible controls, hints, retry and statistics confirmations', a
   await expect(board(page)).toHaveAccessibleName(/Circular puzzle board, lane 1/)
   const queues = page.getByRole('group', { name: 'Reserve queues' })
   await expect(queues.getByRole('button')).toHaveCount(4)
-  await expect(queues.locator('.front-tin')).toHaveCount(4)
-  await expect(queues.locator('.next-tin')).toHaveCount(8)
+  await expect(queues.locator('.front-tin, .empty-front')).toHaveCount(4)
+  await expect(queues.locator('.next-tin, .empty-next')).toHaveCount(8)
   const initial = await stored(page)
-  await board(page).click()
+  const bounds = (await board(page).boundingBox())!
+  await page.touchscreen.tap(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
   expect((await stored(page)).state).toEqual(initial.state)
   await page.getByRole('button', { name: 'Hint', exact: true }).click()
   const closeHint = page.getByRole('button', { name: 'Close hint' })
@@ -78,6 +79,13 @@ test('replays a losing branch through controls and preserves blocked quantities'
   const state = await stored(page)
   expect(state.result).toBe('lost')
   expect(state.statistics[levels[level - 1].difficulty].losses).toBe(1)
+  for (const [slot, bucket] of state.state.buckets.entries()) {
+    if (!bucket) continue
+    const control = page.locator('#buckets button').nth(slot)
+    await expect(control).toBeDisabled()
+    await expect(control).toHaveAttribute('aria-label', new RegExp(`${bucket.paintUnits} paint units?, blocked$`))
+    await expect(control.locator('.bucket-tin')).toHaveText(String(bucket.paintUnits))
+  }
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Out of moves' })).toBeVisible()
   await page.getByRole('button', { name: 'Try again', exact: true }).click()
@@ -120,4 +128,43 @@ test('closing a pending hint keeps controls responsive and discards late results
   await page.getByRole('button', { name: 'Close hint' }).click()
   await expect(menu(page)).toBeEnabled()
   await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('presents a square cascade in event order and settles the same way with reduced motion', async ({ page, route }) => {
+  const engine = new Engine(levels[1])
+  const path = solutions[1]
+  const cascadeIndex = path.findIndex((move, index) => {
+    const before = checkpoint(2, path.slice(0, index))
+    return engine.apply(move, before.state).events.some(event => event.kind === 'fall')
+  })
+  expect(cascadeIndex).toBeGreaterThan(0)
+  const save = checkpoint(2, path.slice(0, cascadeIndex))
+  const move = path[cascadeIndex]
+  const expected = engine.apply(move, save.state)
+  await ready(page, route)
+  await stored(page, save)
+  await page.reload()
+  await play(page, move)
+  await expect(menu(page)).toBeEnabled()
+  expect((await stored(page)).state).toEqual(expected.state)
+  await expect(page.locator('[data-stream]')).toHaveCount(0)
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await stored(page, save)
+  await page.reload()
+  await page.evaluate(() => {
+    const target = document.querySelector<HTMLElement>('#board')!
+    const observed: string[] = []
+    new MutationObserver(() => {
+      const step = target.dataset.step!
+      if (step !== observed.at(-1)) observed.push(step)
+      target.dataset.observed = observed.join(' ')
+    }).observe(target, { attributeFilter: ['data-step'] })
+  })
+  await play(page, move)
+  await expect(menu(page)).toBeEnabled()
+  const steps = expected.events.flatMap(event => event.kind === 'fill' ? ['travel', 'fill'] : [event.kind])
+  const uniqueSteps = steps.filter((step, index) => step !== steps[index - 1])
+  await expect(page.locator('#board')).toHaveAttribute('data-observed', ['settled', ...uniqueSteps, 'settled'].join(' '))
+  expect((await stored(page)).state).toEqual(expected.state)
 })
